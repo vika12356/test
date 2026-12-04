@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Финансовая математика — Вариант №1</title>
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <style>
+    /* Стили для кнопки меню */
+    .custom-menu-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 9999;
+      background-color: #e952a8;
+      color: #141022;
+      border: none;
+      padding: 10px 15px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+    .custom-menu-btn:hover {
+      background-color: #9d4867;
+    }
+  </style>
+</head>
+<body>
+  <!-- Кнопка Меню -->
+  <button class="custom-menu-btn" onclick="toggleMyMenu()">Меню</button>
+
+  <!-- Выпадающее меню -->
+  <div id="my-custom-menu" style="display: none; position: fixed; top: 60px; left: 20px; background: #cc81a5; padding: 15px; border-radius: 8px; z-index: 9998; border: 1px solid #38bdf8; max-height: 80vh; overflow-y: auto;">
+    <ul style="list-style: none; padding: 0; margin: 0; text-align: left;">
+      <li><a href="#/0" style="color: #e2e8f0; text-decoration: none; display: block; padding: 5px 0;" onclick="toggleMyMenu()">1. Титул</a></li>
+      <li><a href="#/1" style="color: #e2e8f0; text-decoration: none; display: block; padding: 5px 0;" onclick="toggleMyMenu()">2. Определение</a></li>
+      <li><a href="#/2" style="color: #e2e8f0; text-decoration: none; display: block; padding: 5px 0;" onclick="toggleMyMenu()">3. Простые ставки</a></li>
+      <li><a href="#/3" style="color: #e2e8f0; text-decoration: none; display: block; padding: 5px 0;" onclick="toggleMyMenu()">4. Сложные ставки</a></li>
+      <li><a href="#/4" style="color: #e2e8f0; text-decoration: none; display: block; padding: 5px 0;" onclick="toggleMyMenu()">5. Практика 1</a></li>
+      <li><a href="#/5" style="color: #e2e8f0; text-decoration: none; display: block; padding: 5px 0;" onclick="toggleMyMenu()">6. Практика 1 (Пример)</a></li>
+      <li><a href="#/6" style="color: #e2e8f0; text-decoration: none; display: block; padding: 5px 0;" onclick="toggleMyMenu()">7. Практика 2</a></li>
+      <li><a href="#/7" style="color: #e2e8f0; text-decoration: none; display: block; padding: 5px 0;" onclick="toggleMyMenu()">8. Практика 2 (Пример)</a></li>
+      <li><a href="#/8" style="color: #e2e8f0; text-decoration: none; display: block; padding: 5px 0;" onclick="toggleMyMenu()">9. Практика 3</a></li>
+      <li><a href="#/9" style="color: #e2e8f0; text-decoration: none; display: block; padding: 5px 0;" onclick="toggleMyMenu()">10. Практика 3 (Пример)</a></li>
+      <li><a href="#/10" style="color: #e2e8f0; text-decoration: none; display: block; padding: 5px 0;" onclick="toggleMyMenu()">11. Пример 1</a></li>
+      <li><a href="#/11" style="color: #e2e8f0; text-decoration: none; display: block; padding: 5px 0;" onclick="toggleMyMenu()">12. Пример 2</a></li>
+      <li><a href="#/12" style="color: #e2e8f0; text-decoration: none; display: block; padding: 5px 0;" onclick="toggleMyMenu()">13. Примеры 3-12</a></li>
+      <li><a href="#/13" style="color: #e2e8f0; text-decoration: none; display: block; padding: 5px 0;" onclick="toggleMyMenu()">14. Таблица дней</a></li>
+      <li><a href="#/14" style="color: #e2e8f0; text-decoration: none; display: block; padding: 5px 0;" onclick="toggleMyMenu()">15. Калькулятор</a></li>
+      <li><a href="#/15" style="color: #e2e8f0; text-decoration: none; display: block; padding: 5px 0;" onclick="toggleMyMenu()">16. Исходный код</a></li>
+      <li><a href="#/16" style="color: #e2e8f0; text-decoration: none; display: block; padding: 5px 0;" onclick="toggleMyMenu()">17. Картинка 1</a></li>
+      <li><a href="#/17" style="color: #e2e8f0; text-decoration: none; display: block; padding: 5px 0;" onclick="toggleMyMenu()">18. Картинка 2</a></li>
+      <li><a href="#/18" style="color: #e2e8f0; text-decoration: none; display: block; padding: 5px 0;" onclick="toggleMyMenu()">19. Картинка 3</a></li>
+      <li><a href="#/19" style="color: #e2e8f0; text-decoration: none; display: block; padding: 5px 0;" onclick="toggleMyMenu()">20. Заключение</a></li>
+    </ul>
+  </div>
+
+  <div class="reveal">
+    <div class="slides">
+      
+      <!-- Базовые слайды -->
+      <section data-markdown="slides/01-title.md" data-separator="^\n---\n$" data-menu-title="Титул"></section>
+      <section data-markdown="slides/02-definition.md" data-separator="^\n---\n$" data-menu-title="Определение"></section>
+      <section data-markdown="slides/03-simple-formulas.md" data-separator="^\n---\n$" data-menu-title="Простые ставки"></section>
+      <section data-markdown="slides/04-compound-formulas.md" data-separator="^\n---\n$" data-menu-title="Сложные ставки"></section>
+      
+      <!-- Практики -->
+      <section data-markdown="slides/05-practice-1.md" data-separator="^\n---\n$" data-menu-title="Практика 1"></section>
+      <section data-markdown="slides/06-practice-1.md" data-separator="^\n---\n$" data-menu-title="Практика 1 (Пример)"></section>
+      <section data-markdown="slides/07-practice-2.md" data-separator="^\n---\n$" data-menu-title="Практика 2"></section>
+      <section data-markdown="slides/08-practice-2.md" data-separator="^\n---\n$" data-menu-title="Практика 2 (Пример)"></section>
+      <section data-markdown="slides/09-practice-3.md" data-separator="^\n---\n$" data-menu-title="Практика 3"></section>
+      <section data-markdown="slides/10-practice-3.md" data-separator="^\n---\n$" data-menu-title="Практика 3 (Пример)"></section>
+      
+      <!-- Примеры и таблица -->
+      <section data-markdown="slides/11-example-1.md" data-separator="^\n---\n$" data-menu-title="Пример 1"></section>
+      <section data-markdown="slides/12-example-2.md" data-separator="^\n---\n$" data-menu-title="Пример 2"></section>
+      <section data-markdown="slides/13-examples-extra.md" data-separator="^\n---\n$" data-menu-title="Примеры 3-12"></section>
+      <section data-markdown="slides/14-days-table.md" data-separator="^\n---\n$" data-menu-title="Таблица дней"></section>
+      
+      <!-- Программа и код -->
+      <section data-markdown="slides/15-program.md" data-separator="^\n---\n$" data-menu-title="Калькулятор"></section>
+      <section data-markdown="slides/16-source-code.md" data-separator="^\n---\n$" data-menu-title="Исходный код"></section>
+      
+      <!-- Картинки (3 штуки) и заключение -->
+      <section data-markdown="slides/17-fun1-images.md" data-separator="^\n---\n$" data-menu-title="Картинка 1"></section>
+      <section data-markdown="slides/18-fun2-images.md" data-separator="^\n---\n$" data-menu-title="Картинка 2"></section>
+      <section data-markdown="slides/19-fun3-images.md" data-separator="^\n---\n$" data-menu-title="Картинка 3"></section>
+      <section data-markdown="slides/20-conclusion.md" data-separator="^\n---\n$" data-menu-title="Заключение"></section>
+
+    </div>
+  </div>
+
+  <script src="dist/reveal.js"></script>
+  <script src="dist/plugin/markdown.js"></script>
+  <script src="dist/plugin/math.js"></script>
+
+  <script>
+    function toggleMyMenu() {
+      var menu = document.getElementById('my-custom-menu');
+      if (menu.style.display === 'none' || menu.style.display === '') {
+        menu.style.display = 'block';
+      } else {
+        menu.style.display = 'none';
+      }
+    }
+
+    Reveal.initialize({
+      controls: true,
+      progress: true,
+      slideNumber: true,
+      hash: true,
+      plugins: [ RevealMarkdown, RevealMath.KaTeX ]
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Калькулятор</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      background: #ffffff; /* Белый фон */
+      color: #d64d9b;     
+      padding: 20px; 
+      margin: 0;
+    }
+    h2 { color: #000000; margin-top: 0; }
+    .form-group { margin-bottom: 15px; }
+    input, select { 
+      padding: 8px; 
+      width: 220px; 
+      background: #ffffff; 
+      color: #000000; 
+      border: 1px solid #333333; 
+      border-radius: 4px; 
+      font-size: 16px;
+    }
+    button { 
+      padding: 10px 20px; 
+      background: #f571bc; 
+      color: #000000; 
+      border: none; 
+      border-radius: 5px; 
+      font-weight: bold; 
+      cursor: pointer; 
+      font-size: 16px;
+    }
+    button:hover { background: #de78bc; color: #ffffff; }
+    #result { 
+      margin-top: 20px; 
+      font-size: 20px; 
+      color: #d64d9b; 
+      font-weight: bold; 
+    }
+  </style>
+</head>
+<body>
+  <h2>Калькулятор кредита</h2>
+  
+  <div class="form-group">
+    <label>Сумма (₽): <br><input id="p" type="number" value="100000"></label>
+  </div>
+  <div class="form-group">
+    <label>Ставка (% год): <br><input id="i" type="number" value="10" step="0.1"></label>
+  </div>
+  <div class="form-group">
+    <label>Срок (дней): <br><input id="t" type="number" value="90" min="30" max="3650"></label>
+  </div>
+  <div class="form-group">
+    <label>Тип ставки: <br>
+      <select id="rateType">
+        <option value="simple">Простая</option>
+        <option value="compound">Сложная</option>
+      </select>
+    </label>
+  </div>
+  <div class="form-group">
+    <label>Практика: <br>
+      <select id="practice">
+        <option value="1">1 — точная (K=365)</option>
+        <option value="2">2 — обыкновенная (K=360)</option>
+        <option value="3">3 — приближенная (K=360)</option>
+      </select>
+    </label>
+  </div>
+  <button onclick="calculateCredit()">Рассчитать</button>
+  <div id="result">Введите данные и нажмите «Рассчитать».</div>
+
+  <script>
+    function calculateCredit() {
+      const P = parseFloat(document.getElementById('p').value);
+      const i = parseFloat(document.getElementById('i').value) / 100;
+      const t = parseFloat(document.getElementById('t').value);
+      const rateType = document.getElementById('rateType').value;
+      const practice = document.getElementById('practice').value;
+
+      let K = 365;
+      if (practice === '2' || practice === '3') K = 360;
+
+      const n = t / K;
+      let I, S;
+
+      if (rateType === 'simple') {
+        I = P * i * n;
+        S = P + I;
+      } else {
+        S = P * Math.pow(1 + i, n);
+        I = S - P;
+      }
+
+      document.getElementById('result').innerHTML =
+        `Срок: ${t} дн. (n = ${n.toFixed(4)} года)<br>` +
+        `Начисленные проценты: <b>${I.toFixed(2)} ₽</b><br>` +
+        `Итоговая сумма: <b>${S.toFixed(2)} ₽</b>`;
+    }
+  </script>
+</body>
+</html>

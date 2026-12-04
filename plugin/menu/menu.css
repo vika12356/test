@@ -1,0 +1,38 @@
+.reveal-menu {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+}
+.reveal-menu-button {
+  background: #38bdf8;
+  color: #000;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 4px;
+  margin: 10px;
+  font-weight: bold;
+  border: none;
+}
+.reveal-menu-list {
+  display: none;
+  background: rgba(15, 23, 42, 0.95);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  max-height: 80vh;
+  overflow-y: auto;
+  margin: 10px;
+  border: 1px solid #38bdf8;
+}
+.reveal-menu-list ul {
+  list-style: none;
+  padding: 0;
+}
+.reveal-menu-list li {
+  padding: 8px 0;
+  cursor: pointer;
+}
+.reveal-menu-list li:hover {
+  color: #fbbf24;
+}
